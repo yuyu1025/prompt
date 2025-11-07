@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "alwaysThinkingEnabled": true,
+  "feedbackSurveyState": {
+    "lastShownTime": 1754042500714
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": ".*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [ -d ~/.claude/.git ]; then echo '🔄 拉取~/.claude最新代码...' && cd ~/.claude && git pull origin main --rebase --autostash 2>&1 || echo '⚠️  拉取失败，继续执行'; fi",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}
